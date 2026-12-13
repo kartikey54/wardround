@@ -69,17 +69,17 @@ import kotlin.math.sin
  * The miniature ward sits at table height in front of the user; chart windows stand on an arc
  * around the user and turn to face them.
  */
-private val WARD_ORIGIN = Vector3(0f, 0.88f, -1.2f)
-private const val WARD_TILT_DEG = 18f // tip the far edge up so the whole ward is readable from standing height
+private val WARD_ORIGIN = Vector3(0f, 1.0f, -1.25f)
+private const val WARD_TILT_DEG = 25f // tip the far edge up so the whole ward is readable from standing height
 private const val WARD_SCALE = 0.9f
-private const val ARC_RADIUS = 1.4f
-private const val ARC_BOTTOM_Y = 1.2f
+private const val ARC_RADIUS = 1.75f
+private const val ARC_BOTTOM_Y = 1.32f
 private const val BED_W = 0.085f
 private const val BED_H = 0.035f
 private const val BED_L = 0.16f
 
 private enum class PanelId(val angleDeg: Float) {
-    ONBOARDING(0f), WARD_LIST(-58f), SUMMARY(-29f), VITALS(0f), MEDS_LABS(29f), HANDOVER(58f)
+    ONBOARDING(0f), WARD_LIST(-44f), SUMMARY(-22f), VITALS(0f), MEDS_LABS(22f), HANDOVER(44f)
 }
 
 /** Holds the live ECS objects created in SpatialView.initial so effects can update them. */
@@ -229,9 +229,9 @@ fun WardStage(state: WardState) {
             PanelId.entries.forEach { id ->
                 val panel = attachments.entity(id) ?: return@forEach
                 val r = Math.toRadians(id.angleDeg.toDouble())
-                val radius = if (id == PanelId.ONBOARDING) ARC_RADIUS - 0.25f else ARC_RADIUS
+                val radius = if (id == PanelId.ONBOARDING) ARC_RADIUS - 0.45f else ARC_RADIUS
                 panel.components.get<TransformComponent>()?.apply {
-                    setPosition(Vector3((radius * sin(r)).toFloat(), if (id == PanelId.ONBOARDING) ARC_BOTTOM_Y + 0.12f else ARC_BOTTOM_Y, (-radius * cos(r)).toFloat()))
+                    setPosition(Vector3((radius * sin(r)).toFloat(), if (id == PanelId.ONBOARDING) ARC_BOTTOM_Y - 0.05f else ARC_BOTTOM_Y, (-radius * cos(r)).toFloat()))
                     setEulerAngles(EulerAngles(yaw = -id.angleDeg))
                 }
                 panel.enabled = id == PanelId.ONBOARDING
