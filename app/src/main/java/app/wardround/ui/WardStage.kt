@@ -69,10 +69,11 @@ import kotlin.math.sin
  * The miniature ward sits at table height in front of the user; chart windows stand on an arc
  * around the user and turn to face them.
  */
-private val WARD_ORIGIN = Vector3(0f, 0.92f, -1.0f)
+private val WARD_ORIGIN = Vector3(0f, 0.98f, -1.35f)
+private const val WARD_TILT_DEG = 18f // tip the far edge up so the whole ward is readable from standing height
 private const val WARD_SCALE = 1.25f
 private const val ARC_RADIUS = 1.4f
-private const val ARC_BOTTOM_Y = 1.08f
+private const val ARC_BOTTOM_Y = 1.2f
 private const val BED_W = 0.085f
 private const val BED_H = 0.035f
 private const val BED_L = 0.16f
@@ -181,7 +182,7 @@ fun WardStage(state: WardState) {
         initial = { content, attachments ->
             // ---- the miniature ward
             val ward = Entity().apply { setName("ward") }
-            ward.components.get<TransformComponent>()?.apply { setPosition(WARD_ORIGIN); setScaleVector(Vector3(WARD_SCALE, WARD_SCALE, WARD_SCALE)) }
+            ward.components.get<TransformComponent>()?.apply { setPosition(WARD_ORIGIN); setEulerAngles(EulerAngles(pitch = WARD_TILT_DEG)); setScaleVector(Vector3(WARD_SCALE, WARD_SCALE, WARD_SCALE)) }
             scene.owned += ward
             ward.addChild(box(Vector3(0.92f, 0.012f, 0.56f), Color4(0.86f, 0.89f, 0.91f, 1f), Vector3(0f, 0.006f, 0f)))      // floor
             ward.addChild(box(Vector3(0.92f, 0.07f, 0.012f), Color4(0.70f, 0.78f, 0.82f, 1f), Vector3(0f, 0.047f, -0.274f))) // back wall
