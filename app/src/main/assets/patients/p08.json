@@ -1,0 +1,2894 @@
+{
+ "resourceType": "Bundle",
+ "id": "p08-bundle",
+ "type": "collection",
+ "meta": {
+  "tag": [
+   {
+    "code": "synthetic",
+    "display": "Synthetic demo data"
+   }
+  ]
+ },
+ "timestamp": "2026-12-14T07:00:00Z",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p08",
+    "meta": {
+     "tag": [
+      {
+       "code": "synthetic",
+       "display": "Synthetic demo data"
+      }
+     ]
+    },
+    "identifier": [
+     {
+      "type": {
+       "text": "MRN"
+      },
+      "value": "SYN-100675"
+     }
+    ],
+    "name": [
+     {
+      "family": "Farrow",
+      "given": [
+       "Wendell"
+      ]
+     }
+    ],
+    "gender": "male",
+    "birthDate": "1959-04-23",
+    "address": [
+     {
+      "text": "140 Highgate Parade, Brookvale"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "p08-enc",
+    "status": "in-progress",
+    "subject": {
+     "reference": "Patient/p08"
+    },
+    "period": {
+     "start": "2026-12-12T01:00:00Z"
+    },
+    "reasonCode": [
+     {
+      "text": "Decompensated heart failure, improving"
+     }
+    ],
+    "location": [
+     {
+      "location": {
+       "display": "Bed 8"
+      }
+     }
+    ],
+    "note": [
+     {
+      "text": "Wendell Farrow is down 2.1 kg since admission; ankle oedema improving."
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "p08-c0",
+    "code": {
+     "text": "Ischaemic heart disease"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "p08-c1",
+    "code": {
+     "text": "Heart failure with reduced ejection fraction"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "p08-c2",
+    "code": {
+     "text": "Gout"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "AllergyIntolerance",
+    "id": "p08-a0",
+    "code": {
+     "text": "Allopurinol (rash)"
+    },
+    "patient": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Flag",
+    "id": "p08-code",
+    "status": "active",
+    "category": [
+     {
+      "text": "code-status"
+     }
+    ],
+    "code": {
+     "text": "Full escalation"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationRequest",
+    "id": "p08-m0",
+    "status": "active",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "text": "Furosemide"
+    },
+    "dosageInstruction": [
+     {
+      "text": "80 mg intravenous twice daily"
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationRequest",
+    "id": "p08-m1",
+    "status": "active",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "text": "Ramipril"
+    },
+    "dosageInstruction": [
+     {
+      "text": "2.5 mg oral once daily"
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationRequest",
+    "id": "p08-m2",
+    "status": "active",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "text": "Bisoprolol"
+    },
+    "dosageInstruction": [
+     {
+      "text": "2.5 mg oral once daily"
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "MedicationRequest",
+    "id": "p08-m3",
+    "status": "active",
+    "intent": "order",
+    "medicationCodeableConcept": {
+     "text": "Spironolactone"
+    },
+    "dosageInstruction": [
+     {
+      "text": "25 mg oral once daily"
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v00-rr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "effectiveDateTime": "2026-12-12T07:00:00Z",
+    "valueQuantity": {
+     "value": 21,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v00-spo2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "59408-5"
+      }
+     ],
+     "text": "Oxygen saturation"
+    },
+    "effectiveDateTime": "2026-12-12T07:00:00Z",
+    "valueQuantity": {
+     "value": 93,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v00-sbp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "text": "Systolic blood pressure"
+    },
+    "effectiveDateTime": "2026-12-12T07:00:00Z",
+    "valueQuantity": {
+     "value": 148,
+     "unit": "mm[Hg]"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v00-hr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "effectiveDateTime": "2026-12-12T07:00:00Z",
+    "valueQuantity": {
+     "value": 98,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v00-temp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "effectiveDateTime": "2026-12-12T07:00:00Z",
+    "valueQuantity": {
+     "value": 36.7,
+     "unit": "Cel"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v00-o2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Supplemental oxygen"
+    },
+    "effectiveDateTime": "2026-12-12T07:00:00Z",
+    "valueBoolean": false,
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v00-acvpu",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Level of consciousness (ACVPU)"
+    },
+    "effectiveDateTime": "2026-12-12T07:00:00Z",
+    "valueString": "A",
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v01-rr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "effectiveDateTime": "2026-12-12T11:00:00Z",
+    "valueQuantity": {
+     "value": 21,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v01-spo2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "59408-5"
+      }
+     ],
+     "text": "Oxygen saturation"
+    },
+    "effectiveDateTime": "2026-12-12T11:00:00Z",
+    "valueQuantity": {
+     "value": 94,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v01-sbp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "text": "Systolic blood pressure"
+    },
+    "effectiveDateTime": "2026-12-12T11:00:00Z",
+    "valueQuantity": {
+     "value": 147,
+     "unit": "mm[Hg]"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v01-hr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "effectiveDateTime": "2026-12-12T11:00:00Z",
+    "valueQuantity": {
+     "value": 98,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v01-temp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "effectiveDateTime": "2026-12-12T11:00:00Z",
+    "valueQuantity": {
+     "value": 36.7,
+     "unit": "Cel"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v01-o2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Supplemental oxygen"
+    },
+    "effectiveDateTime": "2026-12-12T11:00:00Z",
+    "valueBoolean": false,
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v01-acvpu",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Level of consciousness (ACVPU)"
+    },
+    "effectiveDateTime": "2026-12-12T11:00:00Z",
+    "valueString": "A",
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v02-rr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "effectiveDateTime": "2026-12-12T15:00:00Z",
+    "valueQuantity": {
+     "value": 22,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v02-spo2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "59408-5"
+      }
+     ],
+     "text": "Oxygen saturation"
+    },
+    "effectiveDateTime": "2026-12-12T15:00:00Z",
+    "valueQuantity": {
+     "value": 94,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v02-sbp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "text": "Systolic blood pressure"
+    },
+    "effectiveDateTime": "2026-12-12T15:00:00Z",
+    "valueQuantity": {
+     "value": 145,
+     "unit": "mm[Hg]"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v02-hr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "effectiveDateTime": "2026-12-12T15:00:00Z",
+    "valueQuantity": {
+     "value": 95,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v02-temp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "effectiveDateTime": "2026-12-12T15:00:00Z",
+    "valueQuantity": {
+     "value": 36.7,
+     "unit": "Cel"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v02-o2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Supplemental oxygen"
+    },
+    "effectiveDateTime": "2026-12-12T15:00:00Z",
+    "valueBoolean": false,
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v02-acvpu",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Level of consciousness (ACVPU)"
+    },
+    "effectiveDateTime": "2026-12-12T15:00:00Z",
+    "valueString": "A",
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v03-rr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "effectiveDateTime": "2026-12-12T19:00:00Z",
+    "valueQuantity": {
+     "value": 20,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v03-spo2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "59408-5"
+      }
+     ],
+     "text": "Oxygen saturation"
+    },
+    "effectiveDateTime": "2026-12-12T19:00:00Z",
+    "valueQuantity": {
+     "value": 94,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v03-sbp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "text": "Systolic blood pressure"
+    },
+    "effectiveDateTime": "2026-12-12T19:00:00Z",
+    "valueQuantity": {
+     "value": 144,
+     "unit": "mm[Hg]"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v03-hr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "effectiveDateTime": "2026-12-12T19:00:00Z",
+    "valueQuantity": {
+     "value": 96,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v03-temp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "effectiveDateTime": "2026-12-12T19:00:00Z",
+    "valueQuantity": {
+     "value": 36.7,
+     "unit": "Cel"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v03-o2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Supplemental oxygen"
+    },
+    "effectiveDateTime": "2026-12-12T19:00:00Z",
+    "valueBoolean": false,
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v03-acvpu",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Level of consciousness (ACVPU)"
+    },
+    "effectiveDateTime": "2026-12-12T19:00:00Z",
+    "valueString": "A",
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v04-rr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "effectiveDateTime": "2026-12-12T23:00:00Z",
+    "valueQuantity": {
+     "value": 21,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v04-spo2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "59408-5"
+      }
+     ],
+     "text": "Oxygen saturation"
+    },
+    "effectiveDateTime": "2026-12-12T23:00:00Z",
+    "valueQuantity": {
+     "value": 94,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v04-sbp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "text": "Systolic blood pressure"
+    },
+    "effectiveDateTime": "2026-12-12T23:00:00Z",
+    "valueQuantity": {
+     "value": 145,
+     "unit": "mm[Hg]"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v04-hr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "effectiveDateTime": "2026-12-12T23:00:00Z",
+    "valueQuantity": {
+     "value": 96,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v04-temp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "effectiveDateTime": "2026-12-12T23:00:00Z",
+    "valueQuantity": {
+     "value": 36.7,
+     "unit": "Cel"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v04-o2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Supplemental oxygen"
+    },
+    "effectiveDateTime": "2026-12-12T23:00:00Z",
+    "valueBoolean": false,
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v04-acvpu",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Level of consciousness (ACVPU)"
+    },
+    "effectiveDateTime": "2026-12-12T23:00:00Z",
+    "valueString": "A",
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v05-rr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "effectiveDateTime": "2026-12-13T03:00:00Z",
+    "valueQuantity": {
+     "value": 20,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v05-spo2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "59408-5"
+      }
+     ],
+     "text": "Oxygen saturation"
+    },
+    "effectiveDateTime": "2026-12-13T03:00:00Z",
+    "valueQuantity": {
+     "value": 94,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v05-sbp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "text": "Systolic blood pressure"
+    },
+    "effectiveDateTime": "2026-12-13T03:00:00Z",
+    "valueQuantity": {
+     "value": 139,
+     "unit": "mm[Hg]"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v05-hr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "effectiveDateTime": "2026-12-13T03:00:00Z",
+    "valueQuantity": {
+     "value": 96,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v05-temp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "effectiveDateTime": "2026-12-13T03:00:00Z",
+    "valueQuantity": {
+     "value": 36.8,
+     "unit": "Cel"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v05-o2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Supplemental oxygen"
+    },
+    "effectiveDateTime": "2026-12-13T03:00:00Z",
+    "valueBoolean": false,
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v05-acvpu",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Level of consciousness (ACVPU)"
+    },
+    "effectiveDateTime": "2026-12-13T03:00:00Z",
+    "valueString": "A",
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v06-rr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "effectiveDateTime": "2026-12-13T07:00:00Z",
+    "valueQuantity": {
+     "value": 19,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v06-spo2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "59408-5"
+      }
+     ],
+     "text": "Oxygen saturation"
+    },
+    "effectiveDateTime": "2026-12-13T07:00:00Z",
+    "valueQuantity": {
+     "value": 96,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v06-sbp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "text": "Systolic blood pressure"
+    },
+    "effectiveDateTime": "2026-12-13T07:00:00Z",
+    "valueQuantity": {
+     "value": 138,
+     "unit": "mm[Hg]"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v06-hr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "effectiveDateTime": "2026-12-13T07:00:00Z",
+    "valueQuantity": {
+     "value": 95,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v06-temp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "effectiveDateTime": "2026-12-13T07:00:00Z",
+    "valueQuantity": {
+     "value": 36.6,
+     "unit": "Cel"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v06-o2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Supplemental oxygen"
+    },
+    "effectiveDateTime": "2026-12-13T07:00:00Z",
+    "valueBoolean": false,
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v06-acvpu",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Level of consciousness (ACVPU)"
+    },
+    "effectiveDateTime": "2026-12-13T07:00:00Z",
+    "valueString": "A",
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v07-rr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "effectiveDateTime": "2026-12-13T11:00:00Z",
+    "valueQuantity": {
+     "value": 20,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v07-spo2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "59408-5"
+      }
+     ],
+     "text": "Oxygen saturation"
+    },
+    "effectiveDateTime": "2026-12-13T11:00:00Z",
+    "valueQuantity": {
+     "value": 95,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v07-sbp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "text": "Systolic blood pressure"
+    },
+    "effectiveDateTime": "2026-12-13T11:00:00Z",
+    "valueQuantity": {
+     "value": 137,
+     "unit": "mm[Hg]"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v07-hr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "effectiveDateTime": "2026-12-13T11:00:00Z",
+    "valueQuantity": {
+     "value": 94,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v07-temp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "effectiveDateTime": "2026-12-13T11:00:00Z",
+    "valueQuantity": {
+     "value": 36.9,
+     "unit": "Cel"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v07-o2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Supplemental oxygen"
+    },
+    "effectiveDateTime": "2026-12-13T11:00:00Z",
+    "valueBoolean": false,
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v07-acvpu",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Level of consciousness (ACVPU)"
+    },
+    "effectiveDateTime": "2026-12-13T11:00:00Z",
+    "valueString": "A",
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v08-rr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "effectiveDateTime": "2026-12-13T15:00:00Z",
+    "valueQuantity": {
+     "value": 19,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v08-spo2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "59408-5"
+      }
+     ],
+     "text": "Oxygen saturation"
+    },
+    "effectiveDateTime": "2026-12-13T15:00:00Z",
+    "valueQuantity": {
+     "value": 94,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v08-sbp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "text": "Systolic blood pressure"
+    },
+    "effectiveDateTime": "2026-12-13T15:00:00Z",
+    "valueQuantity": {
+     "value": 135,
+     "unit": "mm[Hg]"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v08-hr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "effectiveDateTime": "2026-12-13T15:00:00Z",
+    "valueQuantity": {
+     "value": 94,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v08-temp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "effectiveDateTime": "2026-12-13T15:00:00Z",
+    "valueQuantity": {
+     "value": 36.8,
+     "unit": "Cel"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v08-o2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Supplemental oxygen"
+    },
+    "effectiveDateTime": "2026-12-13T15:00:00Z",
+    "valueBoolean": false,
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v08-acvpu",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Level of consciousness (ACVPU)"
+    },
+    "effectiveDateTime": "2026-12-13T15:00:00Z",
+    "valueString": "A",
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v09-rr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "effectiveDateTime": "2026-12-13T19:00:00Z",
+    "valueQuantity": {
+     "value": 20,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v09-spo2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "59408-5"
+      }
+     ],
+     "text": "Oxygen saturation"
+    },
+    "effectiveDateTime": "2026-12-13T19:00:00Z",
+    "valueQuantity": {
+     "value": 94,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v09-sbp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "text": "Systolic blood pressure"
+    },
+    "effectiveDateTime": "2026-12-13T19:00:00Z",
+    "valueQuantity": {
+     "value": 138,
+     "unit": "mm[Hg]"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v09-hr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "effectiveDateTime": "2026-12-13T19:00:00Z",
+    "valueQuantity": {
+     "value": 94,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v09-temp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "effectiveDateTime": "2026-12-13T19:00:00Z",
+    "valueQuantity": {
+     "value": 36.9,
+     "unit": "Cel"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v09-o2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Supplemental oxygen"
+    },
+    "effectiveDateTime": "2026-12-13T19:00:00Z",
+    "valueBoolean": false,
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v09-acvpu",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Level of consciousness (ACVPU)"
+    },
+    "effectiveDateTime": "2026-12-13T19:00:00Z",
+    "valueString": "A",
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v10-rr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "effectiveDateTime": "2026-12-13T23:00:00Z",
+    "valueQuantity": {
+     "value": 19,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v10-spo2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "59408-5"
+      }
+     ],
+     "text": "Oxygen saturation"
+    },
+    "effectiveDateTime": "2026-12-13T23:00:00Z",
+    "valueQuantity": {
+     "value": 94,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v10-sbp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "text": "Systolic blood pressure"
+    },
+    "effectiveDateTime": "2026-12-13T23:00:00Z",
+    "valueQuantity": {
+     "value": 135,
+     "unit": "mm[Hg]"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v10-hr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "effectiveDateTime": "2026-12-13T23:00:00Z",
+    "valueQuantity": {
+     "value": 93,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v10-temp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "effectiveDateTime": "2026-12-13T23:00:00Z",
+    "valueQuantity": {
+     "value": 36.7,
+     "unit": "Cel"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v10-o2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Supplemental oxygen"
+    },
+    "effectiveDateTime": "2026-12-13T23:00:00Z",
+    "valueBoolean": false,
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v10-acvpu",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Level of consciousness (ACVPU)"
+    },
+    "effectiveDateTime": "2026-12-13T23:00:00Z",
+    "valueString": "A",
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v11-rr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "effectiveDateTime": "2026-12-14T03:00:00Z",
+    "valueQuantity": {
+     "value": 18,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v11-spo2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "59408-5"
+      }
+     ],
+     "text": "Oxygen saturation"
+    },
+    "effectiveDateTime": "2026-12-14T03:00:00Z",
+    "valueQuantity": {
+     "value": 95,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v11-sbp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "text": "Systolic blood pressure"
+    },
+    "effectiveDateTime": "2026-12-14T03:00:00Z",
+    "valueQuantity": {
+     "value": 133,
+     "unit": "mm[Hg]"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v11-hr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "effectiveDateTime": "2026-12-14T03:00:00Z",
+    "valueQuantity": {
+     "value": 90,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v11-temp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "effectiveDateTime": "2026-12-14T03:00:00Z",
+    "valueQuantity": {
+     "value": 36.9,
+     "unit": "Cel"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v11-o2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Supplemental oxygen"
+    },
+    "effectiveDateTime": "2026-12-14T03:00:00Z",
+    "valueBoolean": false,
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v11-acvpu",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Level of consciousness (ACVPU)"
+    },
+    "effectiveDateTime": "2026-12-14T03:00:00Z",
+    "valueString": "A",
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v12-rr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "9279-1"
+      }
+     ],
+     "text": "Respiratory rate"
+    },
+    "effectiveDateTime": "2026-12-14T07:00:00Z",
+    "valueQuantity": {
+     "value": 18,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v12-spo2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "59408-5"
+      }
+     ],
+     "text": "Oxygen saturation"
+    },
+    "effectiveDateTime": "2026-12-14T07:00:00Z",
+    "valueQuantity": {
+     "value": 95,
+     "unit": "%"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v12-sbp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8480-6"
+      }
+     ],
+     "text": "Systolic blood pressure"
+    },
+    "effectiveDateTime": "2026-12-14T07:00:00Z",
+    "valueQuantity": {
+     "value": 132,
+     "unit": "mm[Hg]"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v12-hr",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8867-4"
+      }
+     ],
+     "text": "Heart rate"
+    },
+    "effectiveDateTime": "2026-12-14T07:00:00Z",
+    "valueQuantity": {
+     "value": 92,
+     "unit": "/min"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v12-temp",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8310-5"
+      }
+     ],
+     "text": "Body temperature"
+    },
+    "effectiveDateTime": "2026-12-14T07:00:00Z",
+    "valueQuantity": {
+     "value": 36.8,
+     "unit": "Cel"
+    },
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v12-o2",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Supplemental oxygen"
+    },
+    "effectiveDateTime": "2026-12-14T07:00:00Z",
+    "valueBoolean": false,
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-v12-acvpu",
+    "status": "final",
+    "category": [
+     {
+      "text": "vital-signs"
+     }
+    ],
+    "code": {
+     "text": "Level of consciousness (ACVPU)"
+    },
+    "effectiveDateTime": "2026-12-14T07:00:00Z",
+    "valueString": "A",
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-l0-1301",
+    "status": "final",
+    "category": [
+     {
+      "text": "laboratory"
+     }
+    ],
+    "code": {
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2026-12-13T01:00:00Z",
+    "valueQuantity": {
+     "value": 112,
+     "unit": "umol/L"
+    },
+    "referenceRange": [
+     {
+      "low": {
+       "value": 59
+      },
+      "high": {
+       "value": 104
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-l0-1405",
+    "status": "final",
+    "category": [
+     {
+      "text": "laboratory"
+     }
+    ],
+    "code": {
+     "text": "Creatinine"
+    },
+    "effectiveDateTime": "2026-12-14T05:00:00Z",
+    "valueQuantity": {
+     "value": 124,
+     "unit": "umol/L"
+    },
+    "referenceRange": [
+     {
+      "low": {
+       "value": 59
+      },
+      "high": {
+       "value": 104
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-l1-1301",
+    "status": "final",
+    "category": [
+     {
+      "text": "laboratory"
+     }
+    ],
+    "code": {
+     "text": "Potassium"
+    },
+    "effectiveDateTime": "2026-12-13T01:00:00Z",
+    "valueQuantity": {
+     "value": 4.6,
+     "unit": "mmol/L"
+    },
+    "referenceRange": [
+     {
+      "low": {
+       "value": 3.5
+      },
+      "high": {
+       "value": 5.3
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-l1-1405",
+    "status": "final",
+    "category": [
+     {
+      "text": "laboratory"
+     }
+    ],
+    "code": {
+     "text": "Potassium"
+    },
+    "effectiveDateTime": "2026-12-14T05:00:00Z",
+    "valueQuantity": {
+     "value": 5.1,
+     "unit": "mmol/L"
+    },
+    "referenceRange": [
+     {
+      "low": {
+       "value": 3.5
+      },
+      "high": {
+       "value": 5.3
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-l2-1301",
+    "status": "final",
+    "category": [
+     {
+      "text": "laboratory"
+     }
+    ],
+    "code": {
+     "text": "Sodium"
+    },
+    "effectiveDateTime": "2026-12-13T01:00:00Z",
+    "valueQuantity": {
+     "value": 136,
+     "unit": "mmol/L"
+    },
+    "referenceRange": [
+     {
+      "low": {
+       "value": 135
+      },
+      "high": {
+       "value": 145
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-l2-1405",
+    "status": "final",
+    "category": [
+     {
+      "text": "laboratory"
+     }
+    ],
+    "code": {
+     "text": "Sodium"
+    },
+    "effectiveDateTime": "2026-12-14T05:00:00Z",
+    "valueQuantity": {
+     "value": 134,
+     "unit": "mmol/L"
+    },
+    "referenceRange": [
+     {
+      "low": {
+       "value": 135
+      },
+      "high": {
+       "value": 145
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-l3-1301",
+    "status": "final",
+    "category": [
+     {
+      "text": "laboratory"
+     }
+    ],
+    "code": {
+     "text": "NT-proBNP"
+    },
+    "effectiveDateTime": "2026-12-13T01:00:00Z",
+    "valueQuantity": {
+     "value": 6200,
+     "unit": "ng/L"
+    },
+    "referenceRange": [
+     {
+      "low": {
+       "value": 0
+      },
+      "high": {
+       "value": 400
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "p08-l3-1405",
+    "status": "final",
+    "category": [
+     {
+      "text": "laboratory"
+     }
+    ],
+    "code": {
+     "text": "NT-proBNP"
+    },
+    "effectiveDateTime": "2026-12-14T05:00:00Z",
+    "valueQuantity": {
+     "value": 4100,
+     "unit": "ng/L"
+    },
+    "referenceRange": [
+     {
+      "low": {
+       "value": 0
+      },
+      "high": {
+       "value": 400
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p08"
+    }
+   }
+  }
+ ]
+}

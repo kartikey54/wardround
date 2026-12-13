@@ -30,3 +30,4 @@ dependencyResolutionManagement {
 rootProject.name = "WardRound"
 
 include(":app")
+include(":domain")
