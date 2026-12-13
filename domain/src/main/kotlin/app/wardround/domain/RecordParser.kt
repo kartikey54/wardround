@@ -65,9 +65,11 @@ object RecordParser {
                 systolicBp = num(LOINC_SBP).roundToInt(),
                 pulse = num(LOINC_HR).roundToInt(),
                 temperature = num(LOINC_TEMP),
-                consciousness = Acvpu.parse(
-                    obs.firstOrNull { it.codeText()?.startsWith("Level of consciousness") == true }?.str("valueString")
-                ),
+                consciousness = try {
+                    Acvpu.parse(obs.firstOrNull { it.codeText()?.startsWith("Level of consciousness") == true }?.str("valueString"))
+                } catch (e: IllegalArgumentException) {
+                    throw RecordParseException("${e.message} at $time")
+                },
             )
         }
 

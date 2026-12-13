@@ -38,7 +38,8 @@ object Deidentify {
             add(Replacement("Address", r.address, ADDRESS))
             // Street, town and postcode also get scrubbed on their own (e.g. "lives in Milltown").
             r.address.split(',').map { it.trim() }.filter { it.length >= 4 }.forEach {
-                add(Replacement("Address part", it, ADDRESS))
+                // Case-sensitive so a town such as "Reading" does not remove "BP reading" from notes.
+                add(Replacement("Address part", it, ADDRESS, caseSensitive = true))
             }
         }
     }

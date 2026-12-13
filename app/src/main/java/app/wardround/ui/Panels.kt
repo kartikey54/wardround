@@ -417,7 +417,7 @@ private fun LiveTabContent(state: WardState, p: WardPatient) {
     HorizontalDivider()
     val d = state.deidentified(p)
     Section("De-identified before sending")
-    d.replacements.forEach { rep ->
+    d.replacements.distinctBy { it.kind to it.token }.forEach { rep ->
         Text("${rep.kind} → ${rep.token}", style = PicoTheme.typography.bodySmall, color = PicoTheme.colorScheme.labelSecondary)
     }
     Section("Patient data that will be sent (with fixed instructions)")

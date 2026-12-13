@@ -16,7 +16,15 @@ class WardRepository(private val context: Context) {
 
     val patients: List<WardPatient> by lazy {
         val files = context.assets.list("patients").orEmpty().filter { it.matches(Regex("p\\d+\\.json")) }.sorted()
-        Ward.sortByRisk(files.map { WardPatient.of(RecordParser.parse(read("patients/$it"))) })
+        // A malformed record is skipped (and logged without patient data) instead of blocking the whole ward.
+        Ward.sortByRisk(files.mapNotNull { f ->
+            try {
+                WardPatient.of(RecordParser.parse(read("patients/$f")))
+            } catch (e: Exception) {
+                android.util.Log.w("WardRound", "Skipping unreadable record file $f: ${e.javaClass.simpleName}")
+                null
+            }
+        })
     }
 
     fun offlineSbar(record: PatientRecord): SbarAsset? = runCatching {
