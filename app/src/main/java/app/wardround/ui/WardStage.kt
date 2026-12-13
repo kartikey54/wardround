@@ -69,15 +69,16 @@ import kotlin.math.sin
  * The miniature ward sits at table height in front of the user; chart windows stand on an arc
  * around the user and turn to face them.
  */
-private val WARD_ORIGIN = Vector3(0f, 1.0f, -0.75f)
-private const val ARC_RADIUS = 1.55f
-private const val ARC_BOTTOM_Y = 1.12f
+private val WARD_ORIGIN = Vector3(0f, 0.92f, -1.0f)
+private const val WARD_SCALE = 1.25f
+private const val ARC_RADIUS = 1.4f
+private const val ARC_BOTTOM_Y = 1.08f
 private const val BED_W = 0.085f
 private const val BED_H = 0.035f
 private const val BED_L = 0.16f
 
 private enum class PanelId(val angleDeg: Float) {
-    ONBOARDING(0f), WARD_LIST(-52f), SUMMARY(-24f), VITALS(4f), MEDS_LABS(32f), HANDOVER(60f)
+    ONBOARDING(0f), WARD_LIST(-58f), SUMMARY(-29f), VITALS(0f), MEDS_LABS(29f), HANDOVER(58f)
 }
 
 /** Holds the live ECS objects created in SpatialView.initial so effects can update them. */
@@ -140,9 +141,9 @@ fun WardStage(state: WardState) {
         audio.playSystem(if (sel.band == RiskBand.RED) SpatialSoundEffect.StateFailure else SpatialSoundEffect.StateSelected)
     }
 
-    val wide = panelSize(560.dp, Dp.Unspecified)
-    val handoverSize = panelSize(600.dp, Dp.Unspecified)
-    val labelSize = panelSize(150.dp, Dp.Unspecified)
+    val wide = panelSize(640.dp, Dp.Unspecified)
+    val handoverSize = panelSize(680.dp, Dp.Unspecified)
+    val labelSize = panelSize(110.dp, Dp.Unspecified)
 
     SpatialView(
         modifier = Modifier.pointerInput(context) {
@@ -180,7 +181,7 @@ fun WardStage(state: WardState) {
         initial = { content, attachments ->
             // ---- the miniature ward
             val ward = Entity().apply { setName("ward") }
-            ward.components.get<TransformComponent>()?.setPosition(WARD_ORIGIN)
+            ward.components.get<TransformComponent>()?.apply { setPosition(WARD_ORIGIN); setScaleVector(Vector3(WARD_SCALE, WARD_SCALE, WARD_SCALE)) }
             scene.owned += ward
             ward.addChild(box(Vector3(0.92f, 0.012f, 0.56f), Color4(0.86f, 0.89f, 0.91f, 1f), Vector3(0f, 0.006f, 0f)))      // floor
             ward.addChild(box(Vector3(0.92f, 0.07f, 0.012f), Color4(0.70f, 0.78f, 0.82f, 1f), Vector3(0f, 0.047f, -0.274f))) // back wall
@@ -216,7 +217,7 @@ fun WardStage(state: WardState) {
                 }
 
                 attachments.entity("label-${p.record.id}")?.let { label ->
-                    label.components.get<TransformComponent>()?.setPosition(Vector3(pos.x, 0.085f, pos.z))
+                    label.components.get<TransformComponent>()?.setPosition(Vector3(pos.x, 0.075f, pos.z))
                     label.components.set(LookAtComponent().apply { setViewerAsTarget() })
                     ward.addChild(label)
                 }
@@ -227,7 +228,7 @@ fun WardStage(state: WardState) {
             PanelId.entries.forEach { id ->
                 val panel = attachments.entity(id) ?: return@forEach
                 val r = Math.toRadians(id.angleDeg.toDouble())
-                val radius = if (id == PanelId.ONBOARDING) ARC_RADIUS - 0.2f else ARC_RADIUS
+                val radius = if (id == PanelId.ONBOARDING) ARC_RADIUS - 0.25f else ARC_RADIUS
                 panel.components.get<TransformComponent>()?.apply {
                     setPosition(Vector3((radius * sin(r)).toFloat(), ARC_BOTTOM_Y, (-radius * cos(r)).toFloat()))
                     setEulerAngles(EulerAngles(yaw = -id.angleDeg))
