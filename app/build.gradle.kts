@@ -16,7 +16,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        ndk { abiFilters.add("arm64-v8a") }
+        // arm64 for headsets and the Apple-silicon emulator; x86_64 for the Windows PICO Emulator image
+        ndk { abiFilters.addAll(listOf("arm64-v8a", "x86_64")) }
     }
 
     buildTypes {
