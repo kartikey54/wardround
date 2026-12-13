@@ -135,7 +135,7 @@ fun WardStage(state: WardState) {
         val sel = state.selected
         if (m != null) {
             m.enabled = sel != null
-            if (sel != null) m.components.get<TransformComponent>()?.setPosition(bedLocal(sel.bed).let { Vector3(it.x, 0.008f, it.z) })
+            if (sel != null) m.components.get<TransformComponent>()?.setPosition(bedLocal(sel.bed).let { Vector3(it.x, 0.015f, it.z) })
         }
     }
     LaunchedEffect(state.selectedId) {
