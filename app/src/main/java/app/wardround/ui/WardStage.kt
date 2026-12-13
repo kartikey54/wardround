@@ -69,9 +69,9 @@ import kotlin.math.sin
  * The miniature ward sits at table height in front of the user; chart windows stand on an arc
  * around the user and turn to face them.
  */
-private val WARD_ORIGIN = Vector3(0f, 0.98f, -1.35f)
+private val WARD_ORIGIN = Vector3(0f, 0.88f, -1.2f)
 private const val WARD_TILT_DEG = 18f // tip the far edge up so the whole ward is readable from standing height
-private const val WARD_SCALE = 1.25f
+private const val WARD_SCALE = 0.9f
 private const val ARC_RADIUS = 1.4f
 private const val ARC_BOTTOM_Y = 1.2f
 private const val BED_W = 0.085f
@@ -231,7 +231,7 @@ fun WardStage(state: WardState) {
                 val r = Math.toRadians(id.angleDeg.toDouble())
                 val radius = if (id == PanelId.ONBOARDING) ARC_RADIUS - 0.25f else ARC_RADIUS
                 panel.components.get<TransformComponent>()?.apply {
-                    setPosition(Vector3((radius * sin(r)).toFloat(), ARC_BOTTOM_Y, (-radius * cos(r)).toFloat()))
+                    setPosition(Vector3((radius * sin(r)).toFloat(), if (id == PanelId.ONBOARDING) ARC_BOTTOM_Y + 0.12f else ARC_BOTTOM_Y, (-radius * cos(r)).toFloat()))
                     setEulerAngles(EulerAngles(yaw = -id.angleDeg))
                 }
                 panel.enabled = id == PanelId.ONBOARDING
