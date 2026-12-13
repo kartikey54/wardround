@@ -34,7 +34,7 @@ class RecordsTest {
     }
 
     @Test fun ageCalculation() {
-        assertEquals(70, RecordParser.ageAt("1956-12-15", "2026-12-14T07:00:00Z"))
+        assertEquals(69, RecordParser.ageAt("1956-12-15", "2026-12-14T07:00:00Z"))
         assertEquals(71, RecordParser.ageAt("1955-12-14", "2026-12-14T07:00:00Z"))
     }
 
