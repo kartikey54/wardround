@@ -335,7 +335,7 @@ fun HandoverPanel(state: WardState, p: WardPatient) {
             SegmentItem(selected = state.tab == HandoverTab.ASK, onClick = { state.tab = HandoverTab.ASK }, title = { Text("Ask the chart") })
             SegmentItem(selected = state.tab == HandoverTab.LIVE, onClick = { state.tab = HandoverTab.LIVE }, title = { Text("Live AI") })
         }
-        Column(Modifier.heightIn(max = 620.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.heightIn(max = 760.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             when (state.tab) {
                 HandoverTab.HANDOVER -> HandoverTabContent(state, p) { scope.launch { state.regenerate(p) } }
                 HandoverTab.ASK -> AskTabContent(state, p) { q -> scope.launch { state.askLive(p, q) } }

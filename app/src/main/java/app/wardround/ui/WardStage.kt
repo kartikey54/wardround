@@ -73,7 +73,8 @@ private val WARD_ORIGIN = Vector3(0f, 1.0f, -1.25f)
 private const val WARD_TILT_DEG = 25f // tip the far edge up so the whole ward is readable from standing height
 private const val WARD_SCALE = 0.9f
 private const val ARC_RADIUS = 1.3f
-private const val ARC_BOTTOM_Y = 1.32f
+private const val ARC_BOTTOM_Y = 1.32f // onboarding panel bottom edge
+private const val ARC_TOP_Y = 2.05f   // chart windows hang down from this top edge
 private const val BED_W = 0.085f
 private const val BED_H = 0.035f
 private const val BED_L = 0.16f
@@ -142,8 +143,10 @@ fun WardStage(state: WardState) {
         audio.playSystem(if (sel.band == RiskBand.RED) SpatialSoundEffect.StateFailure else SpatialSoundEffect.StateSelected)
     }
 
-    val wide = panelSize(640.dp, Dp.Unspecified)
-    val handoverSize = panelSize(680.dp, Dp.Unspecified)
+    // Explicit heights: a wrap-content attachment height is capped and clips long panels.
+    val onboardingSize = panelSize(640.dp, Dp.Unspecified)
+    val wide = panelSize(640.dp, 980.dp)
+    val handoverSize = panelSize(680.dp, 1040.dp)
     val labelSize = panelSize(110.dp, Dp.Unspecified)
 
     SpatialView(
@@ -155,22 +158,22 @@ fun WardStage(state: WardState) {
             }
         },
         attachments = {
-            AttachmentPanel(PanelId.ONBOARDING, size = wide, alignment = AttachmentPanelComponent.Alignment.BOTTOM_CENTER) {
+            AttachmentPanel(PanelId.ONBOARDING, size = onboardingSize, alignment = AttachmentPanelComponent.Alignment.BOTTOM_CENTER) {
                 PicoTheme { OnboardingPanel(state) }
             }
-            AttachmentPanel(PanelId.WARD_LIST, size = wide, alignment = AttachmentPanelComponent.Alignment.BOTTOM_CENTER) {
+            AttachmentPanel(PanelId.WARD_LIST, size = wide, alignment = AttachmentPanelComponent.Alignment.TOP_CENTER) {
                 PicoTheme { WardListPanel(state) }
             }
-            AttachmentPanel(PanelId.SUMMARY, size = wide, alignment = AttachmentPanelComponent.Alignment.BOTTOM_CENTER) {
+            AttachmentPanel(PanelId.SUMMARY, size = wide, alignment = AttachmentPanelComponent.Alignment.TOP_CENTER) {
                 PicoTheme { chart?.let { SummaryPanel(state, it) } }
             }
-            AttachmentPanel(PanelId.VITALS, size = wide, alignment = AttachmentPanelComponent.Alignment.BOTTOM_CENTER) {
+            AttachmentPanel(PanelId.VITALS, size = wide, alignment = AttachmentPanelComponent.Alignment.TOP_CENTER) {
                 PicoTheme { chart?.let { VitalsPanel(it) } }
             }
-            AttachmentPanel(PanelId.MEDS_LABS, size = wide, alignment = AttachmentPanelComponent.Alignment.BOTTOM_CENTER) {
+            AttachmentPanel(PanelId.MEDS_LABS, size = wide, alignment = AttachmentPanelComponent.Alignment.TOP_CENTER) {
                 PicoTheme { chart?.let { MedsLabsPanel(it) } }
             }
-            AttachmentPanel(PanelId.HANDOVER, size = handoverSize, alignment = AttachmentPanelComponent.Alignment.BOTTOM_CENTER) {
+            AttachmentPanel(PanelId.HANDOVER, size = handoverSize, alignment = AttachmentPanelComponent.Alignment.TOP_CENTER) {
                 PicoTheme { chart?.let { HandoverPanel(state, it) } }
             }
             state.patients.forEach { p ->
@@ -231,7 +234,7 @@ fun WardStage(state: WardState) {
                 val r = Math.toRadians(id.angleDeg.toDouble())
                 val radius = if (id == PanelId.ONBOARDING) ARC_RADIUS - 0.15f else ARC_RADIUS
                 panel.components.get<TransformComponent>()?.apply {
-                    setPosition(Vector3((radius * sin(r)).toFloat(), if (id == PanelId.ONBOARDING) ARC_BOTTOM_Y - 0.05f else ARC_BOTTOM_Y, (-radius * cos(r)).toFloat()))
+                    setPosition(Vector3((radius * sin(r)).toFloat(), if (id == PanelId.ONBOARDING) ARC_BOTTOM_Y - 0.05f else ARC_TOP_Y, (-radius * cos(r)).toFloat()))
                     setEulerAngles(EulerAngles(yaw = -id.angleDeg))
                 }
                 panel.enabled = id == PanelId.ONBOARDING
