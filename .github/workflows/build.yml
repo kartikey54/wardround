@@ -77,4 +77,7 @@ jobs:
         run: |
           npm i -g @picoxr/pico-cli >/dev/null
           pico-cli --version
-          pico-cli emulator install --yes --format json || true
+          export PICO_HOME="$RUNNER_TEMP/pico"; mkdir -p "$PICO_HOME"
+          pico-cli doctor --fix 2>&1 | tail -20 || true
+          pico-cli emulator install --yes 2>&1 | tail -20 || true
+          ls -la "$PICO_HOME" || true
