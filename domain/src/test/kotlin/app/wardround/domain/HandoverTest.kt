@@ -72,6 +72,12 @@ class HandoverTest {
         assertEquals("S", sbar.situation); assertEquals("R", sbar.recommendation); assertEquals(3, sbar.questions.size)
     }
 
+    @Test fun parsesQuestionObjectsWithAnswers() {
+        val s = SbarParser.parseModelText("{\"situation\":\"S\",\"background\":\"B\",\"assessment\":\"A\",\"recommendation\":\"R\"," +
+            "\"questions\":[{\"question\":\"Q1\",\"answer\":\"A1\"},{\"question\":\"Q2\"},\"Q3\"]}")
+        assertEquals(listOf(ChartQuestion("Q1", "A1"), ChartQuestion("Q2", null), ChartQuestion("Q3", null)), s.questions)
+    }
+
     @Test(expected = SbarParseException::class) fun apiErrorIsReported() {
         MessagesApi.responseText("{\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"}}")
     }
@@ -90,7 +96,9 @@ class HandoverTest {
             assertTrue(a.model.isNotBlank()); assertTrue(a.label.isNotBlank()); assertTrue(a.generatedAt.isNotBlank())
             assertEquals(3, a.sbar.questions.size)
             // bundled text was produced from de-identified input: it must not contain identifiers
-            val all = listOf(a.sbar.situation, a.sbar.background, a.sbar.assessment, a.sbar.recommendation) + a.sbar.questions
+            assertTrue("${r.id}: offline answers bundled", a.sbar.questions.all { !it.answer.isNullOrBlank() })
+            val all = listOf(a.sbar.situation, a.sbar.background, a.sbar.assessment, a.sbar.recommendation) +
+                a.sbar.questions.flatMap { listOfNotNull(it.question, it.answer) }
             all.forEach { t -> identifiers(r).forEach { id -> assertFalse("${r.id}: '$id' in asset", t.contains(id, ignoreCase = true)) } }
         }
     }

@@ -67,9 +67,13 @@ def parse(text):
     for k in REQUIRED:
         if not str(o.get(k, "")).strip():
             raise ValueError("missing " + k)
-    qs = [q.strip() for q in o.get("questions", []) if str(q).strip()][:3]
+    qs = []
+    for q in o.get("questions", []):
+        if isinstance(q, dict) and str(q.get("question", "")).strip() and str(q.get("answer", "")).strip():
+            qs.append({"question": q["question"].strip(), "answer": q["answer"].strip()})
+    qs = qs[:3]
     if len(qs) != 3:
-        raise ValueError("need 3 questions, got %d" % len(qs))
+        raise ValueError("need 3 answered questions, got %d" % len(qs))
     return {k: o[k].strip() for k in REQUIRED}, qs
 
 

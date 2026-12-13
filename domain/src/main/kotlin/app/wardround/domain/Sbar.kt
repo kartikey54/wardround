@@ -16,8 +16,11 @@ data class Sbar(
     val background: String,
     val assessment: String,
     val recommendation: String,
-    val questions: List<String>,
+    val questions: List<ChartQuestion>,
 )
+
+/** A suggested "ask the chart" question; [answer] is bundled for offline use, null when only the question exists. */
+data class ChartQuestion(val question: String, val answer: String?)
 
 /** A handover bundled at build time (assets/sbar/<patientId>.json). */
 data class SbarAsset(
@@ -40,8 +43,9 @@ object SbarPrompt {
     fun sbarUserPrompt(d: DeidentifiedRecord): String =
         "Write an SBAR handover for this patient.\n" +
             "Return ONLY a JSON object, no markdown, with keys: situation, background, assessment, recommendation " +
-            "(each 1-3 short sentences, plain text) and questions (an array of exactly 3 short questions a clinician " +
-            "might ask about this chart).\n\nRECORD\n" + d.text
+            "(each 1-3 short sentences, plain text) and questions (an array of exactly 3 objects with keys question and " +
+            "answer: short questions a clinician might ask about this chart, each answered in at most 3 sentences " +
+            "using only the record).\n\nRECORD\n" + d.text
 
     fun askUserPrompt(d: DeidentifiedRecord, question: String): String =
         "Answer the question using only the record below. If the record does not contain the answer, say so. " +
@@ -104,8 +108,14 @@ object SbarParser {
     fun fromJson(o: JsonObject): Sbar {
         fun f(k: String) = (o[k] as? JsonPrimitive)?.content?.trim()?.takeIf { it.isNotEmpty() }
             ?: throw SbarParseException("Missing '$k'")
-        val qs = (o["questions"] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.content?.trim() }?.filter { it.isNotEmpty() }
-            ?: emptyList()
+        val qs = (o["questions"] as? JsonArray)?.mapNotNull { el ->
+            when (el) {
+                is JsonPrimitive -> el.content.trim().takeIf { it.isNotEmpty() }?.let { ChartQuestion(it, null) }
+                is JsonObject -> (el["question"] as? JsonPrimitive)?.content?.trim()?.takeIf { it.isNotEmpty() }
+                    ?.let { ChartQuestion(it, (el["answer"] as? JsonPrimitive)?.content?.trim()?.takeIf { a -> a.isNotEmpty() }) }
+                else -> null
+            }
+        } ?: emptyList()
         return Sbar(f("situation"), f("background"), f("assessment"), f("recommendation"), qs.take(3))
     }
 

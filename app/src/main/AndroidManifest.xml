@@ -2,7 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Only used by the optional live AI mode; the core experience is fully offline. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
+        android:allowBackup="false"
         android:name=".platform.SpatialApplication"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -27,7 +31,7 @@
             <!-- The unique name/id of the Stage -->
             <meta-data
                 android:name="pico.spatial.stage.id"
-                android:value="YourStage" />
+                android:value="WardStage" />
 
             <!-- Stage style at launch
                  "0": StageStyle.Automatic, a system default setting, set to Mixed currently (default)
