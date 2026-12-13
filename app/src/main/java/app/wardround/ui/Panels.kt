@@ -254,7 +254,7 @@ private fun MiniChart(s: Series, modifier: Modifier) {
             Text(s.label, style = PicoTheme.typography.labelMedium, color = PicoTheme.colorScheme.labelSecondary, modifier = Modifier.weight(1f))
             Text("${fmt(s.values.last())} ${s.unit}", style = PicoTheme.typography.titleSmall, color = PicoTheme.colorScheme.labelPrimary)
         }
-        Canvas(Modifier.fillMaxWidth().height(70.dp).padding(top = 4.dp)) {
+        Canvas(Modifier.fillMaxWidth().height(56.dp).padding(top = 4.dp)) {
             val lo = minOf(s.values.min(), s.low ?: s.values.min()) - 1f
             val hi = maxOf(s.values.max(), s.high ?: s.values.max()) + 1f
             val span = (hi - lo).takeIf { it > 0f } ?: 1f
@@ -273,7 +273,7 @@ private fun MiniChart(s: Series, modifier: Modifier) {
 @Composable
 private fun ScoreBars(scores: List<Int>) {
     val max = 12f
-    Canvas(Modifier.fillMaxWidth().height(60.dp)) {
+    Canvas(Modifier.fillMaxWidth().height(48.dp)) {
         val w = size.width / scores.size
         scores.forEachIndexed { i, s ->
             val h = (s.coerceAtLeast(0) / max).coerceAtMost(1f) * size.height
@@ -335,7 +335,7 @@ fun HandoverPanel(state: WardState, p: WardPatient) {
             SegmentItem(selected = state.tab == HandoverTab.ASK, onClick = { state.tab = HandoverTab.ASK }, title = { Text("Ask the chart") })
             SegmentItem(selected = state.tab == HandoverTab.LIVE, onClick = { state.tab = HandoverTab.LIVE }, title = { Text("Live AI") })
         }
-        Column(Modifier.heightIn(max = 760.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.heightIn(max = 720.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             when (state.tab) {
                 HandoverTab.HANDOVER -> HandoverTabContent(state, p) { scope.launch { state.regenerate(p) } }
                 HandoverTab.ASK -> AskTabContent(state, p) { q -> scope.launch { state.askLive(p, q) } }

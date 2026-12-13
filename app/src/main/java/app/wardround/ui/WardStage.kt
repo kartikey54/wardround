@@ -145,8 +145,11 @@ fun WardStage(state: WardState) {
 
     // Explicit heights: a wrap-content attachment height is capped and clips long panels.
     val onboardingSize = panelSize(640.dp, Dp.Unspecified)
-    val wide = panelSize(640.dp, 980.dp)
-    val handoverSize = panelSize(680.dp, 1040.dp)
+    val listSize = panelSize(640.dp, 800.dp)
+    val summarySize = panelSize(640.dp, 880.dp)
+    val vitalsSize = panelSize(640.dp, 640.dp)
+    val medsSize = panelSize(640.dp, 700.dp)
+    val handoverSize = panelSize(680.dp, 980.dp)
     val labelSize = panelSize(110.dp, Dp.Unspecified)
 
     SpatialView(
@@ -161,16 +164,16 @@ fun WardStage(state: WardState) {
             AttachmentPanel(PanelId.ONBOARDING, size = onboardingSize, alignment = AttachmentPanelComponent.Alignment.BOTTOM_CENTER) {
                 PicoTheme { OnboardingPanel(state) }
             }
-            AttachmentPanel(PanelId.WARD_LIST, size = wide, alignment = AttachmentPanelComponent.Alignment.TOP_CENTER) {
+            AttachmentPanel(PanelId.WARD_LIST, size = listSize, alignment = AttachmentPanelComponent.Alignment.TOP_CENTER) {
                 PicoTheme { WardListPanel(state) }
             }
-            AttachmentPanel(PanelId.SUMMARY, size = wide, alignment = AttachmentPanelComponent.Alignment.TOP_CENTER) {
+            AttachmentPanel(PanelId.SUMMARY, size = summarySize, alignment = AttachmentPanelComponent.Alignment.TOP_CENTER) {
                 PicoTheme { chart?.let { SummaryPanel(state, it) } }
             }
-            AttachmentPanel(PanelId.VITALS, size = wide, alignment = AttachmentPanelComponent.Alignment.TOP_CENTER) {
+            AttachmentPanel(PanelId.VITALS, size = vitalsSize, alignment = AttachmentPanelComponent.Alignment.TOP_CENTER) {
                 PicoTheme { chart?.let { VitalsPanel(it) } }
             }
-            AttachmentPanel(PanelId.MEDS_LABS, size = wide, alignment = AttachmentPanelComponent.Alignment.TOP_CENTER) {
+            AttachmentPanel(PanelId.MEDS_LABS, size = medsSize, alignment = AttachmentPanelComponent.Alignment.TOP_CENTER) {
                 PicoTheme { chart?.let { MedsLabsPanel(it) } }
             }
             AttachmentPanel(PanelId.HANDOVER, size = handoverSize, alignment = AttachmentPanelComponent.Alignment.TOP_CENTER) {
