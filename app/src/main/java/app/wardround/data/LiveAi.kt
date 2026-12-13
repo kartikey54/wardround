@@ -8,7 +8,7 @@ import java.net.URL
 
 /**
  * Optional live mode. The API key lives only in this app's private SharedPreferences
- * (MODE_PRIVATE, excluded from backup) and is never logged or displayed after entry.
+ * (MODE_PRIVATE, excluded from cloud backup and device transfer by res/xml rules) and is never logged or displayed after entry.
  */
 class KeyStore(context: Context) {
     private val prefs = context.getSharedPreferences("live_ai", Context.MODE_PRIVATE)
@@ -50,7 +50,8 @@ object LiveAiClient {
             val code = conn.responseCode
             val body = (if (code in 200..299) conn.inputStream else conn.errorStream)?.bufferedReader()?.use { it.readText() } ?: ""
             if (code !in 200..299) {
-                val msg = runCatching { MessagesApi.responseText(body) }.exceptionOrNull()?.message ?: "HTTP $code"
+                val msg = runCatching { MessagesApi.responseText(body) }.exceptionOrNull()?.message
+                    ?.takeIf { it.startsWith("API error") } ?: "HTTP $code"
                 throw LiveAiException(msg)
             }
             return MessagesApi.responseText(body) to (MessagesApi.responseModel(body) ?: model)

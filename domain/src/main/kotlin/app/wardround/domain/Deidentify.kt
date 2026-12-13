@@ -3,7 +3,7 @@ package app.wardround.domain
 import java.util.Locale
 
 /** One identifier that was replaced before anything leaves the device. */
-data class Replacement(val kind: String, val original: String, val token: String)
+data class Replacement(val kind: String, val original: String, val token: String, val caseSensitive: Boolean = false)
 
 /** The exact text that would be sent to a model, plus what was replaced to produce it. */
 data class DeidentifiedRecord(val patientId: String, val text: String, val replacements: List<Replacement>)
@@ -22,27 +22,55 @@ object Deidentify {
     const val MRN = "[MRN]"
     const val ADDRESS = "[ADDRESS]"
 
-    fun replacements(r: PatientRecord): List<Replacement> = listOfNotNull(
-        Replacement("Full name", r.displayName, NAME).takeIf { r.givenName.isNotBlank() && r.familyName.isNotBlank() },
-        Replacement("Family name", r.familyName, FAMILY).takeIf { r.familyName.isNotBlank() },
-        Replacement("Given name", r.givenName, GIVEN).takeIf { r.givenName.isNotBlank() },
-        Replacement("Date of birth", r.birthDate, DOB).takeIf { r.birthDate.isNotBlank() },
-        Replacement("Record number", r.mrn, MRN).takeIf { r.mrn.isNotBlank() },
-        Replacement("Address", r.address, ADDRESS).takeIf { r.address.isNotBlank() },
-    )
+    fun replacements(r: PatientRecord): List<Replacement> = buildList {
+        if (r.givenName.isNotBlank() && r.familyName.isNotBlank()) add(Replacement("Full name", r.displayName, NAME))
+        // Names are matched case-sensitively so a given name such as "May" does not eat the word "may".
+        if (r.familyName.isNotBlank()) add(Replacement("Family name", r.familyName, FAMILY, caseSensitive = true))
+        r.givenName.split(Regex("\\s+")).filter { it.length >= 2 }.forEach {
+            add(Replacement("Given name", it, GIVEN, caseSensitive = true))
+        }
+        if (r.birthDate.isNotBlank()) {
+            add(Replacement("Date of birth", r.birthDate, DOB))
+            dobVariants(r.birthDate).forEach { add(Replacement("Date of birth", it, DOB)) }
+        }
+        if (r.mrn.isNotBlank()) add(Replacement("Record number", r.mrn, MRN))
+        if (r.address.isNotBlank()) {
+            add(Replacement("Address", r.address, ADDRESS))
+            // Street, town and postcode also get scrubbed on their own (e.g. "lives in Milltown").
+            r.address.split(',').map { it.trim() }.filter { it.length >= 4 }.forEach {
+                add(Replacement("Address part", it, ADDRESS))
+            }
+        }
+    }
+
+    /** Other common spellings of an ISO date of birth (dd/MM/yyyy, MM/dd/yyyy, "20 August 1955"). */
+    fun dobVariants(iso: String): List<String> {
+        val m = Regex("^(\\d{4})-(\\d{2})-(\\d{2})$").find(iso.trim()) ?: return emptyList()
+        val (y, mo, d) = m.destructured
+        val months = listOf("January", "February", "March", "April", "May", "June", "July",
+            "August", "September", "October", "November", "December")
+        val month = months.getOrNull(mo.toInt() - 1) ?: return emptyList()
+        val dd = d.toInt().toString()
+        val mm = mo.toInt().toString()
+        return listOf("$d/$mo/$y", "$mo/$d/$y", "$dd/$mm/$y", "$mm/$dd/$y", "$d.$mo.$y", "$dd $month $y", "$month $dd, $y").distinct()
+    }
 
     /** Replace every whole-word identifier occurrence in [text], longest first, case-insensitively. */
     fun scrub(text: String, reps: List<Replacement>): String {
         var out = text
         for (rep in reps.sortedByDescending { it.original.length }) {
-            out = out.replace(Regex("(?<![\\p{L}\\p{N}])" + Regex.escape(rep.original) + "(?![\\p{L}\\p{N}])", RegexOption.IGNORE_CASE), rep.token)
+            val opts = if (rep.caseSensitive) emptySet() else setOf(RegexOption.IGNORE_CASE)
+            out = out.replace(Regex("(?<![\\p{L}\\p{N}])" + Regex.escape(rep.original) + "(?![\\p{L}\\p{N}])", opts), rep.token)
         }
         return out
     }
 
     /** Put local values back into model output for on-device display only. */
-    fun reidentify(text: String, r: PatientRecord): String =
-        replacements(r).fold(text) { acc, rep -> acc.replace(rep.token, rep.original) }
+    fun reidentify(text: String, r: PatientRecord): String {
+        // One display value per token (the first, most complete, replacement of each kind).
+        val byToken = replacements(r).groupBy { it.token }.mapValues { it.value.first().original }
+        return byToken.entries.fold(text) { acc, (token, original) -> acc.replace(token, original) }
+    }
 
     fun deidentify(r: PatientRecord, roundTime: String): DeidentifiedRecord {
         val reps = replacements(r)

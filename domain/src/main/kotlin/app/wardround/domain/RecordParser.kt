@@ -1,5 +1,7 @@
 package app.wardround.domain
 
+import kotlin.math.roundToInt
+
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -55,12 +57,13 @@ object RecordParser {
                 ?: throw RecordParseException("Missing vital $code at $time")
             VitalSet(
                 time = time,
-                respRate = num(LOINC_RR).toInt(),
-                spo2 = num(LOINC_SPO2).toInt(),
+                respRate = num(LOINC_RR).roundToInt(),
+                spo2 = num(LOINC_SPO2).roundToInt(),
                 onOxygen = obs.firstOrNull { it.codeText() == "Supplemental oxygen" }
-                    ?.get("valueBoolean")?.jsonPrimitive?.booleanOrNull ?: false,
-                systolicBp = num(LOINC_SBP).toInt(),
-                pulse = num(LOINC_HR).toInt(),
+                    ?.get("valueBoolean")?.jsonPrimitive?.booleanOrNull
+                    ?: throw RecordParseException("Missing supplemental oxygen status at $time"),
+                systolicBp = num(LOINC_SBP).roundToInt(),
+                pulse = num(LOINC_HR).roundToInt(),
                 temperature = num(LOINC_TEMP),
                 consciousness = Acvpu.parse(
                     obs.firstOrNull { it.codeText()?.startsWith("Level of consciousness") == true }?.str("valueString")

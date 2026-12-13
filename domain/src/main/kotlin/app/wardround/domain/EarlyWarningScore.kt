@@ -55,7 +55,7 @@ data class News2Result(val parts: List<ParameterScore>) {
         get() = when (risk) {
             ClinicalRisk.HIGH -> "Emergency response: urgent review by a team with critical care skills; continuous monitoring."
             ClinicalRisk.MEDIUM -> "Urgent ward-based response: urgent review by a clinician; observations at least hourly."
-            ClinicalRisk.LOW_MEDIUM -> "Urgent ward-based response: review by a clinician to decide on escalation."
+            ClinicalRisk.LOW_MEDIUM -> "Urgent ward-based response: review by a clinician to decide on escalation; observations at least hourly."
             ClinicalRisk.LOW -> if (total == 0) "Routine monitoring: observations at least 12-hourly."
             else "Ward-based response: nurse to assess; observations at least 4-6 hourly."
         }

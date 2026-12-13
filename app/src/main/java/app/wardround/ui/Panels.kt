@@ -420,7 +420,7 @@ private fun LiveTabContent(state: WardState, p: WardPatient) {
     d.replacements.forEach { rep ->
         Text("${rep.kind} → ${rep.token}", style = PicoTheme.typography.bodySmall, color = PicoTheme.colorScheme.labelSecondary)
     }
-    Section("Exactly what will be sent")
+    Section("Patient data that will be sent (with fixed instructions)")
     Text(
         d.text, style = PicoTheme.typography.bodyTiny, color = PicoTheme.colorScheme.labelSecondary,
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(PicoTheme.colorScheme.fillTertiary).padding(12.dp),

@@ -74,9 +74,16 @@ object MessagesApi {
 
     /** Concatenated text blocks of a Messages API response; throws on an error payload. */
     fun responseText(body: String): String {
-        val root = Json.parseToJsonElement(body).jsonObject
+        val root = try {
+            Json.parseToJsonElement(body).jsonObject
+        } catch (e: Exception) {
+            throw SbarParseException("Unreadable response from the model service")
+        }
         (root["error"] as? JsonObject)?.let {
             throw SbarParseException("API error: " + ((it["message"] as? JsonPrimitive)?.content ?: "unknown"))
+        }
+        if ((root["stop_reason"] as? JsonPrimitive)?.content == "max_tokens") {
+            throw SbarParseException("The model reply was cut off (token limit); try again")
         }
         val content = root["content"] as? JsonArray ?: throw SbarParseException("No content in response")
         return content.mapNotNull { block ->
@@ -85,8 +92,9 @@ object MessagesApi {
         }.joinToString("").trim()
     }
 
-    fun responseModel(body: String): String? =
-        (Json.parseToJsonElement(body).jsonObject["model"] as? JsonPrimitive)?.content
+    fun responseModel(body: String): String? = runCatching {
+        (Json.parseToJsonElement(body).jsonObject["model"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+    }.getOrNull()
 }
 
 object SbarParser {
@@ -106,7 +114,7 @@ object SbarParser {
     }
 
     fun fromJson(o: JsonObject): Sbar {
-        fun f(k: String) = (o[k] as? JsonPrimitive)?.content?.trim()?.takeIf { it.isNotEmpty() }
+        fun f(k: String) = (o[k] as? JsonPrimitive)?.takeIf { it.isString }?.content?.trim()?.takeIf { it.isNotEmpty() }
             ?: throw SbarParseException("Missing '$k'")
         val qs = (o["questions"] as? JsonArray)?.mapNotNull { el ->
             when (el) {

@@ -17,6 +17,7 @@ import app.wardround.domain.SbarParser
 import app.wardround.domain.SbarPrompt
 import app.wardround.domain.Ward
 import app.wardround.domain.WardPatient
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -39,7 +40,8 @@ class WardState(context: Context) {
     val reviewed = mutableStateListOf<String>()
 
     var tab by mutableStateOf(HandoverTab.HANDOVER)
-    var liveEnabled by mutableStateOf(keys.hasKey)
+    // Live mode always starts off; the user turns it on each session.
+    var liveEnabled by mutableStateOf(false)
     var hasKey by mutableStateOf(keys.hasKey)
     var busy by mutableStateOf(false)
     var liveError by mutableStateOf<String?>(null)
@@ -64,7 +66,12 @@ class WardState(context: Context) {
         if (id in reviewed) reviewed.remove(id) else reviewed.add(id)
     }
 
-    fun offline(p: WardPatient): SbarAsset? = repo.offlineSbar(p.record)
+    private val offlineCache = HashMap<String, SbarAsset?>()
+
+    /** Bundled build-time handover, read and parsed once per patient. */
+    fun offline(p: WardPatient): SbarAsset? = offlineCache.getOrPut(p.record.id) {
+        try { repo.offlineSbar(p.record) } catch (e: Exception) { null }
+    }
 
     fun handover(p: WardPatient): HandoverView? {
         liveSbar.value[p.record.id]?.let { return it }
@@ -96,7 +103,9 @@ class WardState(context: Context) {
     }
 
     suspend fun regenerate(p: WardPatient) {
+        if (!liveEnabled) return
         val key = keys.apiKey ?: return
+        val forId = p.record.id
         busy = true; liveError = null
         try {
             val d = deidentified(p)
@@ -104,16 +113,20 @@ class WardState(context: Context) {
                 LiveAiClient.complete(key, keys.model, SbarPrompt.SYSTEM, SbarPrompt.sbarUserPrompt(d), 1200)
             }
             val sbar = SbarParser.parseModelText(text)
-            liveSbar.value = liveSbar.value + (p.record.id to HandoverView(sbar, "Generated live by Claude ($model) from the de-identified record", live = true))
+            liveSbar.value = liveSbar.value + (forId to HandoverView(sbar, "AI-generated live (model id: $model) from the de-identified record", live = true))
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            liveError = e.message ?: e.javaClass.simpleName
+            if (selectedId == forId) liveError = e.message ?: e.javaClass.simpleName
         } finally {
             busy = false
         }
     }
 
     suspend fun askLive(p: WardPatient, question: String) {
+        if (!liveEnabled) return
         val key = keys.apiKey ?: return
+        val forId = p.record.id
         if (question.isBlank()) return
         busy = true; liveError = null
         try {
@@ -121,10 +134,16 @@ class WardState(context: Context) {
             val (text, model) = withContext(Dispatchers.IO) {
                 LiveAiClient.complete(key, keys.model, SbarPrompt.SYSTEM, SbarPrompt.askUserPrompt(d, question), 600)
             }
-            answer = question to text
-            answerSource = "Answered live by Claude ($model) from the de-identified record"
+            // The user may have moved to another bed while the request ran: never show
+            // one patient's answer on another patient's chart.
+            if (selectedId == forId) {
+                answer = question to text
+                answerSource = "AI answer, live (model id: $model) from the de-identified record"
+            }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            liveError = e.message ?: e.javaClass.simpleName
+            if (selectedId == forId) liveError = e.message ?: e.javaClass.simpleName
         } finally {
             busy = false
         }

@@ -20,8 +20,22 @@ android {
         ndk { abiFilters.addAll(listOf("arm64-v8a", "x86_64")) }
     }
 
+    // Release signing comes from the environment (CI secrets); without it the release APK is debug-signed.
+    val releaseKeystore = System.getenv("WARDROUND_KEYSTORE")
+    signingConfigs {
+        if (releaseKeystore != null && file(releaseKeystore).exists()) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("WARDROUND_KEYSTORE_PASSWORD")
+                keyAlias = "wardround"
+                keyPassword = System.getenv("WARDROUND_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
