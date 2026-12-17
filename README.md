@@ -6,12 +6,14 @@ A spatial ward-round cockpit for the PICO OS 6 platform. A miniature 3D ward sit
 
 ![Chart open for a high-risk bed](docs/screenshots/04-red-bed-chart-front.png)
 
+WardRound is a design demo with invented patients, not a medical device.
+
 ## What it does
 
 - **Ward at a glance.** Eight beds on a table-height ward model. Green means NEWS2 0-4, amber means 5-6 or a single parameter scoring 3, and red means 7 or more. Beds that need attention stand out first.
 - **Two ways to choose a bed.** Point at a bed and pinch or click it in the 3D ward, or pick it from the ward list, which is sorted by risk. Choosing another bed replaces the open chart.
 - **The chart as spatial windows.**
-  - The summary window shows the reason for admission, allergies, escalation status and the per-parameter NEWS2 breakdown with the recommended clinical response.
+  - The summary window shows the reason for admission, allergies, escalation status and the per-parameter NEWS2 breakdown with the response band from the published NEWS2 table.
   - The vitals window shows 48-hour trends and the score timeline.
   - The medicines and labs window shows abnormal flags and the change since the previous result.
   - The handover window shows the SBAR summary.
@@ -25,8 +27,8 @@ A spatial ward-round cockpit for the PICO OS 6 platform. A miniature 3D ward sit
 ## Install and run in the PICO Emulator (for judges)
 
 1. Install the PICO Emulator (PICO OS 6) with the PICO CLI: `pico-cli emulator install`, `pico-cli emulator create`, then `pico-cli emulator start`.
-2. Download `wardround-v1.0.0.apk` from this repo's Releases page.
-3. Install it with `adb install -r wardround-v1.0.0.apk` or `pico-cli app install wardround-v1.0.0.apk`.
+2. Download the APK with the Meshy beds: https://github.com/kartikey54/wardround/releases/download/v1.1.0-meshy/wardround-v1.1.0-meshy.apk (release v1.1.0-meshy).
+3. Install it with `adb install -r wardround-v1.1.0-meshy.apk` or `pico-cli app install wardround-v1.1.0-meshy.apk`.
 4. Open **WardRound** from the app library, or run `adb shell am start -n app.wardround/.platform.LaunchActivity`.
 5. Press **Start**. Point at a red bed and click it, or pick it in the ward list. Look left and right to see all the chart windows. Press **Next patient** to move on.
 6. Live mode is optional and needs your own Anthropic API key (Live AI tab in the handover window). The default offline mode needs no network or login.
