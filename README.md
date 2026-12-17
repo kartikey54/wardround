@@ -65,6 +65,17 @@ scripts/
 
 Limitations: SpO2 is scored on NEWS2 Scale 1 only (labelled in the UI). Scale 2 for confirmed hypercapnic respiratory failure is not implemented.
 
+## The beds are made with Meshy (branch zaxis-meshy)
+
+![Meshy beds on risk-tinted plinths](docs/meshy/ward-meshy-beds.png)
+
+1. A prompt in Meshy's image tool gave a clean concept of an adjustable hospital bed (`docs/meshy/bed-concept.png`).
+2. Meshy image to 3D (Meshy 6 Lite, free plan) turned it into a 211,770-triangle mesh (`docs/meshy/proof-meshy-workspace-bed.png`).
+3. `scripts/meshy/prep.mjs` simplifies it to 10,000 triangles, adds normals and a clean white material; `scripts/meshy/bake.mjs` bakes it to ward scale (8.8 cm by 16 cm), base on the floor, head towards -Z. Result: `app/src/main/assets/models/bed.glb`, about 700 KB.
+4. `WardStage.kt` loads it with `Entity.load("asset://models/bed.glb")` for each of the eight beds and stands it on a plinth tinted by the early-warning band. If loading fails, the old box beds are used.
+
+The bed model is under the Meshy free plan's CC BY 4.0 licence: hospital bed model generated with Meshy (meshy.ai). APK with the Meshy beds: release v1.1.0-meshy.
+
 ## How it was built
 
 - Built with an AI coding agent: Claude Code (model claude-opus-5-5), driving the PICO CLI and the PICO agentic-tools plugin (project setup, Spatial SDK skills, PICO development knowledge, emulator, screenshots).
