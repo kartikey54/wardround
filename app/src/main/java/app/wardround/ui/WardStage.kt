@@ -78,6 +78,9 @@ private const val ARC_TOP_Y = 2.05f   // chart windows hang down from this top e
 private const val BED_W = 0.085f
 private const val BED_H = 0.035f
 private const val BED_L = 0.16f
+private const val PLINTH_H = 0.008f
+private const val BED_MODEL_H = 0.09f
+private const val BED_MODEL_URI = "asset://models/bed.glb"
 
 private enum class PanelId(val angleDeg: Float) {
     ONBOARDING(0f), WARD_LIST(-56f), SUMMARY(-28f), VITALS(0f), MEDS_LABS(28f), HANDOVER(56f)
@@ -202,14 +205,29 @@ fun WardStage(state: WardState) {
 
             state.patients.forEach { p ->
                 val pos = bedLocal(p.bed)
-                val body = box(Vector3(BED_W, BED_H, BED_L), color4(RiskColors.of(p.band)), pos)
+                val tint = color4(RiskColors.of(p.band))
+                // Meshy-made hospital bed (models/bed.glb, baked to ward units, head towards -Z).
+                // It stands on a glowing plinth tinted by the early-warning band.
+                val model = runCatching { Entity.load(BED_MODEL_URI) }.getOrNull()
+                val body = if (model != null) {
+                    box(Vector3(BED_W + 0.016f, PLINTH_H, BED_L + 0.016f), tint, Vector3(pos.x, 0.012f + PLINTH_H / 2f, pos.z)).also { plinth ->
+                        model.components.get<TransformComponent>()?.apply {
+                            setPosition(Vector3(0f, PLINTH_H / 2f, 0f))
+                            if (p.bed > 4) setEulerAngles(EulerAngles(yaw = 180f))
+                        }
+                        plinth.addChild(model)
+                    }
+                } else {
+                    box(Vector3(BED_W, BED_H, BED_L), tint, pos).also { b ->
+                        // pillow at the head end (towards the nearest wall)
+                        val headZ = if (p.bed <= 4) -BED_L / 2f + 0.025f else BED_L / 2f - 0.025f
+                        b.addChild(box(Vector3(BED_W * 0.8f, 0.012f, 0.03f), Color4.WHITE, Vector3(0f, BED_H / 2f + 0.006f, headZ)))
+                    }
+                }
                 body.setName("bed-${p.bed}")
-                body.components.set(CollisionComponent(listOf(ShapeResource.createBox(Vector3(BED_W, BED_H, BED_L))), PhysicsMaterialResource()))
+                body.components.set(CollisionComponent(listOf(ShapeResource.createBox(Vector3(BED_W, BED_MODEL_H * 2f, BED_L))), PhysicsMaterialResource()))
                 body.components.set(InteractableComponent())
                 body.components.set(HoverEffectComponent())
-                // pillow at the head end (towards the nearest wall)
-                val headZ = if (p.bed <= 4) -BED_L / 2f + 0.025f else BED_L / 2f - 0.025f
-                body.addChild(box(Vector3(BED_W * 0.8f, 0.012f, 0.03f), Color4.WHITE, Vector3(0f, BED_H / 2f + 0.006f, headZ)))
                 ward.addChild(body)
                 scene.bedByEntityId[body.id] = p.record.id
                 scene.bedEntities[p.record.id] = body
@@ -224,7 +242,7 @@ fun WardStage(state: WardState) {
                 }
 
                 attachments.entity("label-${p.record.id}")?.let { label ->
-                    label.components.get<TransformComponent>()?.setPosition(Vector3(pos.x, 0.075f, pos.z))
+                    label.components.get<TransformComponent>()?.setPosition(Vector3(pos.x, 0.13f, pos.z))
                     label.components.set(LookAtComponent().apply { setViewerAsTarget() })
                     ward.addChild(label)
                 }
